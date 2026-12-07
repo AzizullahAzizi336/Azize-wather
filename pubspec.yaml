@@ -1,5 +1,5 @@
 name: azize_weather
-description: Azize Weather - animated global weather forecasts.
+description: Azize Weather - global weather forecasts.
 publish_to: "none"
 version: 1.0.0+1
 environment:
@@ -16,14 +16,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
-  flutter_launcher_icons: ^0.14.2
 flutter:
   uses-material-design: true
   assets:
     - assets/sounds/
-flutter_launcher_icons:
-  android: true
-  ios: false
-  image_path: assets/icon.png
-  adaptive_icon_background: "#071B36"
-  adaptive_icon_foreground: assets/icon_foreground.png
