@@ -99,7 +99,7 @@ class _WeatherHomeState extends State<WeatherHome> with TickerProviderStateMixin
     await p.setStringList('saved',saved.map((x)=>'${x.name}|${x.country}|${x.lat}|${x.lon}').toList());
   }
   Future<void> load() async {
-    setState(()=>{loading=true,error=''});
+    setState(() { loading=true; error=''; });
     try {
       final uri=Uri.https('api.open-meteo.com','/v1/forecast',{
         'latitude':'${place.lat}','longitude':'${place.lon}',
@@ -112,8 +112,8 @@ class _WeatherHomeState extends State<WeatherHome> with TickerProviderStateMixin
       final w=WeatherData(jsonDecode(response.body));
       final aUri=Uri.https('air-quality-api.open-meteo.com','/v1/air-quality',{'latitude':'${place.lat}','longitude':'${place.lon}','current':'us_aqi,european_aqi,pm2_5,pm10'});
       final a=await http.get(aUri).timeout(const Duration(seconds:12));
-      if(mounted)setState(()=>{data=w,air:a.statusCode==200?jsonDecode(a.body)['current']:null,loading=false});
-    } catch(e){if(mounted)setState(()=>{error='Could not load weather. Check your internet connection and try again.',loading=false});}
+      if(mounted) setState(() { data=w; air=a.statusCode==200 ? jsonDecode(a.body)['current'] : null; loading=false; });
+    } catch(e){if(mounted) setState(() { error='Could not load weather. Check your internet connection and try again.'; loading=false; });}
   }
   Future<void> locate() async {
     try {
